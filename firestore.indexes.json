@@ -1,0 +1,36 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "graph_nodes",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "type", "order": "ASCENDING" },
+        { "fieldPath": "cvss_score", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "graph_nodes",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "type", "order": "ASCENDING" },
+        { "fieldPath": "cvss_score", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "graph_edges",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "target", "order": "ASCENDING" },
+        { "fieldPath": "relation", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "graph_edges",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "source", "order": "ASCENDING" },
+        { "fieldPath": "relation", "order": "ASCENDING" }
+      ]
+    }
+  ]
+}

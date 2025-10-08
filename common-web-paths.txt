@@ -1,0 +1,10 @@
+admin
+api
+backup
+config
+dashboard
+dev
+login
+test
+.env
+.git

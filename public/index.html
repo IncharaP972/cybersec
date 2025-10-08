@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Intelligence Cockpit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        body { background-color: #111827; color: #E5E7EB; }
+        .card { background-color: #1F2937; border: 1px solid #374151; border-radius: 0.5rem; padding: 1.5rem; transition: all 0.2s ease-in-out; }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .card-title { color: #9CA3AF; font-size: 0.875rem; font-weight: 500; }
+        .card-value { color: #F9FAFB; font-size: 2.25rem; font-weight: 700; }
+        .status-indicator { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 9999px; }
+        #graph-preview { height: 300px; border: 1px solid #374151; border-radius: 0.5rem; background-color: #111827; }
+        .risk-score-card { text-align: center; }
+        .recommendation-item { border-left: 4px solid; padding-left: 1rem; margin-bottom: 1rem; }
+        .scan-input { background-color: #1F2937; border: 1px solid #374151; }
+        .scan-btn { background-color: #3B82F6; color: white; font-weight: 600; }
+        .scan-btn:hover { background-color: #2563EB; }
+    </style>
+</head>
+<body class="p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-white">Security Intelligence Cockpit</h1>
+            <p class="text-gray-400">Current Target: <span id="domain" class="font-mono">N/A</span></p>
+        </header>
+
+        <!-- Scan Controls -->
+        <div class="mb-8 p-4 bg-gray-800 rounded-lg">
+            <div class="flex items-center space-x-4">
+                <input id="domain-input" type="text" placeholder="Enter domain (e.g., scanme.nmap.org)" class="flex-grow p-2 rounded scan-input">
+                <button id="scan-button" class="py-2 px-4 rounded scan-btn">Start Scan</button>
+            </div>
+            <div id="scan-status" class="text-sm text-gray-400 mt-2"></div>
+        </div>
+
+
+        <!-- Status & Summary -->
+        <div class="mb-8 p-4 bg-gray-800 rounded-lg flex items-center justify-between">
+            <div>
+                <span id="status-indicator" class="status-indicator bg-gray-500"></span>
+                <span id="status-text" class="ml-2 text-gray-300">Ready for scan.</span>
+            </div>
+            <div class="text-sm text-gray-400">
+                Last Scan: <span id="last-scan">N/A</span>
+            </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 mb-8">
+             <div id="risk-score-card" class="card risk-score-card col-span-1 md:col-span-2 lg:col-span-1">
+                <div class="card-title">Risk Score</div>
+                <div id="metric-risk-score" class="card-value">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Hosts</div>
+                <div id="metric-hosts" class="card-value">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Services</div>
+                <div id="metric-services" class-value">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">CVEs</div>
+                <div id="metric-cves" class="card-value">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Exploits</div>
+                <div id="metric-exploits" class="card-value">-</div>
+            </div>
+            <div class="card bg-red-900/50 border-red-700">
+                <div class="card-title flex items-center">
+                    <span class="mr-2">🔥</span>
+                    Critical Paths
+                </div>
+                <div id="metric-critical-paths" class="card-value">-</div>
+            </div>
+        </div>
+
+        <!-- Middle Row: CVE Chart and Graph Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div class="card">
+                <h2 class="text-xl font-semibold mb-4">CVE Severity Breakdown</h2>
+                <div class="h-64">
+                    <canvas id="cve-chart"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h2 class="text-xl font-semibold mb-4">Critical Path Snapshot</h2>
+                <div id="graph-preview"></div>
+            </div>
+        </div>
+        
+        <!-- Recommendations -->
+        <div class="card">
+            <h2 class="text-xl font-semibold mb-4">Suggested Actions</h2>
+            <div id="recommendations-list"></div>
+        </div>
+
+    </div>
+
+    <script src="/dashboard.js"></script>
+</body>
+</html>
