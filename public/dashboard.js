@@ -124,17 +124,19 @@ async function fetchRecommendations() {
     try {
         const response = await fetch('/api/recommendations');
         console.log('[RECOMMENDATIONS] Response status:', response.status);
+        
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
-        const recommendations = await response.json();
-        console.log('[RECOMMENDATIONS] Data received:', recommendations);
-        renderRecommendations(recommendations);
-        console.log('[RECOMMENDATIONS] Rendered successfully');
+        
+        const data = await response.json();
+        console.log('[RECOMMENDATIONS] Data received:', data);
+        renderRecommendations(data.recommendations);  // <-- FIXED: Access the recommendations array
     } catch (error) {
         console.error('[RECOMMENDATIONS] Failed to fetch:', error);
     }
 }
+
 
 
 function updateUI(data) {

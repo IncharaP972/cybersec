@@ -156,3 +156,5 @@ async function main() {
         console.error(`\n❌ Error during scanning:`, error);
     }
 }
+// At the end of orchestrator-sqlite.js
+module.exports = { runScan };
