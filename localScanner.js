@@ -1,21 +1,47 @@
-
 const { exec } = require('child_process');
 const xml2js = require('xml2js');
+const fs = require('fs');
 
 const target = process.argv[2];
 if (!target) {
-    console.error('Error: Please provide a target IP address or domain.');
-    process.exit(1);
+  console.error('Usage: node localScanner.js <target>');
+  process.exit(1);
 }
 
-// Run Nmap with service detection and XML output
-exec(`nmap -sV -oX - ${target}`, (error, stdout, stderr) => {
+// Try to find nmap in common locations
+const nmapPaths = [
+  'nmap', // If in PATH
+  'C:\\Program Files (x86)\\Nmap\\nmap.exe',
+  'C:\\Program Files\\Nmap\\nmap.exe'
+];
+
+let nmapPath = 'nmap';
+for (const path of nmapPaths) {
+  if (path.includes('\\')) {
+    if (fs.existsSync(path)) {
+      nmapPath = `"${path}"`;
+      break;
+    }
+  } else {
+    nmapPath = path;
+  }
+}
+
+const nmapCommand = `${nmapPath} -sV -oX - ${target}`;
+console.error(`Running: ${nmapCommand}`); // Use stderr so it doesn't mix with JSON output
+
+exec(nmapCommand, { timeout: 120000 }, (error, stdout, stderr) => {
     if (error && !stdout) {
         console.error(`Nmap execution error: ${error.message}`);
+        // Output empty array so orchestrator doesn't fail
+        console.log('[]');
         return;
     }
-    if (stderr && !stderr.includes("Note: Host seems down")) {
-        // Don't log warnings to stderr, let the orchestrator handle it
+    
+    if (!stdout || stdout.trim().length === 0) {
+        console.error('Nmap returned no output - target may be blocking scans');
+        console.log('[]');
+        return;
     }
 
     xml2js.parseString(stdout, (err, result) => {

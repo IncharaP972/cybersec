@@ -36,6 +36,8 @@
             <div class="flex items-center space-x-4">
                 <input id="domain-input" type="text" placeholder="Enter domain (e.g., scanme.nmap.org)" class="flex-grow p-2 rounded scan-input">
                 <button id="scan-button" class="py-2 px-4 rounded scan-btn">Start Scan</button>
+                <a href="/api/export/pdf" class="py-2 px-4 rounded bg-green-600 hover:bg-green-700 text-white font-semibold">PDF</a>
+                <a href="/api/export/csv" class="py-2 px-4 rounded bg-green-600 hover:bg-green-700 text-white font-semibold">CSV</a>
             </div>
             <div id="scan-status" class="text-sm text-gray-400 mt-2"></div>
         </div>
@@ -64,7 +66,7 @@
             </div>
             <div class="card">
                 <div class="card-title">Services</div>
-                <div id="metric-services" class-value">-</div>
+                <div id="metric-services" class="card-value">-</div>
             </div>
             <div class="card">
                 <div class="card-title">CVEs</div>
@@ -103,6 +105,59 @@
             <div id="recommendations-list"></div>
         </div>
 
+        <!-- Feedback Section -->
+        <div class="card mt-8">
+            <h2 class="text-xl font-semibold mb-4">Was this report helpful?</h2>
+            <div class="flex items-center space-x-4">
+                <button id="feedback-helpful" class="flex items-center space-x-2 px-4 py-2 bg-green-600 hover:bg-green-700 rounded">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z"></path>
+                    </svg>
+                    <span>Helpful</span>
+                </button>
+                <button id="feedback-not-helpful" class="flex items-center space-x-2 px-4 py-2 bg-red-600 hover:bg-red-700 rounded">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M18 9.5a1.5 1.5 0 11-3 0v-6a1.5 1.5 0 013 0v6zM14 9.667v-5.43a2 2 0 00-1.105-1.79l-.05-.025A4 4 0 0011.055 2H5.64a2 2 0 00-1.962 1.608l-1.2 6A2 2 0 004.44 12H8v4a2 2 0 002 2 1 1 0 001-1v-.667a4 4 0 01.8-2.4l1.4-1.866a4 4 0 00.8-2.4z"></path>
+                    </svg>
+                    <span>Not Helpful</span>
+                </button>
+            </div>
+            <div id="feedback-comment-box" class="hidden mt-4">
+                <textarea id="feedback-comment" placeholder="Tell us more (optional)..." class="w-full p-3 bg-gray-700 text-white rounded resize-none" rows="3"></textarea>
+                <button id="feedback-submit" class="mt-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded">Submit Feedback</button>
+            </div>
+            <div id="feedback-message" class="mt-4 text-green-400 hidden"></div>
+        </div>
+
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbot-container" class="fixed bottom-4 right-4 z-50">
+        <button id="chat-toggle" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-4 shadow-lg">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+            </svg>
+        </button>
+        
+        <div id="chat-window" class="hidden absolute bottom-16 right-0 w-96 bg-gray-800 rounded-lg shadow-2xl border border-gray-700">
+            <div class="p-4 border-b border-gray-700 flex justify-between items-center">
+                <h3 class="font-semibold text-white">Security Assistant</h3>
+                <button id="chat-close" class="text-gray-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div id="chat-messages" class="h-96 overflow-y-auto p-4 space-y-3"></div>
+            
+            <div class="p-4 border-t border-gray-700">
+                <div class="flex space-x-2">
+                    <input id="chat-input" type="text" placeholder="Ask about vulnerabilities..." class="flex-1 bg-gray-700 text-white rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button id="chat-send" class="bg-blue-600 hover:bg-blue-700 text-white rounded px-4 py-2">Send</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="/dashboard.js"></script>
